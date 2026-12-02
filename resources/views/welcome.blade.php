@@ -216,7 +216,7 @@
         .services {
             padding: 5rem 0;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
             gap: 3rem;
         }
 
@@ -281,12 +281,37 @@
         
         /* --- Responsive --- */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 3rem; }
-            .hero-cta { flex-direction: column; width: 100%; max-width: 300px; }
-            .header-inner { flex-direction: column; gap: 1rem; border-radius: 1.5rem; padding: 1.5rem; }
-            .tactile-object { width: 180px; height: 180px; }
+            .container { padding-right: 1.25rem; padding-left: 1.25rem; }
+            header { padding: 1.25rem 0; }
+            .header-inner {
+                flex-wrap: wrap;
+                gap: 1rem;
+                border-radius: 1.5rem;
+                padding: 1.25rem;
+            }
+            nav { gap: 1rem; }
+            .hero { padding: 2.5rem 0 3rem; gap: 1.5rem; }
+            .hero h1 {
+                font-size: clamp(2rem, 8vw, 3rem);
+                letter-spacing: -1px;
+                overflow-wrap: anywhere;
+            }
+            .hero p { font-size: 1.1rem; }
+            .hero-cta { flex-direction: column; width: 100%; max-width: 300px; gap: 1rem; }
+            .hero-cta .neu-btn { width: 100%; }
+            .tactile-object { width: 180px; height: 180px; margin: 1rem auto; }
             .tactile-inner { width: 120px; height: 120px; }
             .tactile-core { width: 60px; height: 60px; }
+            .services { padding: 2rem 0 3rem; gap: 1.5rem; }
+            .service-card { padding: 2rem 1.5rem; }
+            footer { padding: 2rem 1rem; }
+        }
+
+        @media (max-width: 420px) {
+            .header-inner { justify-content: center; }
+            nav { justify-content: center; flex-wrap: wrap; }
+            .hero h1 { font-size: clamp(1.85rem, 8vw, 2.25rem); }
+            .service-card { border-radius: 1.25rem; }
         }
     </style>
 </head>
