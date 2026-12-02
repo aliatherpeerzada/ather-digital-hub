@@ -347,16 +347,17 @@
         .stat-stars { color: var(--gold-premium); font-size: .9rem; letter-spacing: 3px; margin: -.15rem 0 .45rem; }
         .stat-item p { color: var(--text-grey); }
 
-        .sdlc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.25rem 1.5rem; position: relative; }
-        .sdlc-card { position: relative; padding: 1.5rem; border: 1px solid var(--glass-border); border-radius: 18px; background: linear-gradient(145deg, rgba(28,28,28,.96), rgba(15,15,15,.96)); box-shadow: 0 12px 30px rgba(0,0,0,.22); }
-        .sdlc-card:not(:nth-child(4)):not(:last-child)::after { content: '\f061'; font-family: 'Font Awesome 5 Free'; font-weight: 900; position: absolute; top: 2rem; right: -1.65rem; z-index: 1; color: var(--gold-premium); font-size: 1rem; }
-        .sdlc-step { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.15rem; }
-        .sdlc-step > span { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; flex: 0 0 2.5rem; border: 1px solid rgba(212,175,55,.5); border-radius: 50%; background: rgba(212,175,55,.1); color: var(--gold-light); font-size: .8rem; font-weight: 800; }
-        .sdlc-step i { color: var(--gold-premium); font-size: 1.15rem; }
-        .sdlc-card h3 { color: var(--text-white); font-size: 1.1rem; margin: 0 0 .7rem; }
-        .sdlc-card p { color: var(--text-grey); font-size: .9rem; line-height: 1.65; }
-        .sdlc-card h4 { display: flex; align-items: center; gap: .45rem; color: var(--gold-light); font-size: .78rem; margin: 1rem 0 .35rem; text-transform: uppercase; letter-spacing: .08em; }
-        .sdlc-card h4::before { content: '\f0a4'; font-family: 'Font Awesome 5 Free'; font-weight: 900; }
+        .sdlc-grid { display: grid; grid-template-columns: 1fr; gap: 1.4rem; max-width: 980px; margin: 0 auto; }
+        .sdlc-card { position: relative; display: flex; align-items: center; gap: 1.25rem; width: 88%; height: 190px; padding: 1.25rem 1.75rem; border: 1px solid rgba(212,175,55,.48); border-radius: 999px; background: linear-gradient(110deg, rgba(31,31,31,.98), rgba(16,16,16,.98)); box-shadow: 0 10px 28px rgba(0,0,0,.24); }
+        .sdlc-card:nth-child(even) { justify-self: end; flex-direction: row-reverse; text-align: right; }
+        .sdlc-card:not(:last-child)::after { content: '\f063'; font-family: 'Font Awesome 5 Free'; font-weight: 900; position: absolute; bottom: -1.2rem; right: 16%; z-index: 1; color: var(--gold-premium); font-size: 1rem; }
+        .sdlc-card:nth-child(even):not(:last-child)::after { right: auto; left: 16%; }
+        .sdlc-step { display: grid; place-items: center; gap: .3rem; flex: 0 0 5rem; width: 5rem; height: 5rem; border: 2px solid rgba(212,175,55,.7); border-radius: 50%; background: rgba(212,175,55,.1); color: var(--gold-light); }
+        .sdlc-step > span { font-size: 1.25rem; line-height: 1; font-weight: 800; }
+        .sdlc-step i { color: var(--gold-premium); font-size: 1rem; }
+        .sdlc-copy { min-width: 0; flex: 1; }
+        .sdlc-card h3 { color: var(--text-white); font-size: 1.15rem; margin: 0 0 .5rem; }
+        .sdlc-card p { color: var(--text-grey); font-size: .9rem; line-height: 1.5; margin: 0; }
 
         .home-blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
         .home-blog-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--glass-border); border-radius: 20px; background: var(--glass-bg); color: var(--text-grey); }
@@ -387,7 +388,7 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            height: 100%;
+            height: 370px;
             cursor: pointer;
         }
 
@@ -404,7 +405,7 @@
         }
 
         .service-card:hover {
-            transform: translateY(-12px);
+            transform: translateY(-8px);
             border-color: rgba(212, 175, 55, 0.5);
             box-shadow: 0 25px 50px rgba(0,0,0,0.6), 0 0 30px rgba(212,175,55,0.15);
             background: rgba(24, 24, 24, 0.8);
@@ -444,10 +445,14 @@
 
         .service-desc {
             font-size: 1rem;
-            margin-bottom: 2rem;
+            margin-bottom: 1.25rem;
             flex-grow: 1;
             color: #aaa;
             line-height: 1.7;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 4;
+            overflow: hidden;
         }
         
         .service-link {
@@ -476,11 +481,10 @@
         .slider-controls { display: flex; justify-content: flex-end; gap: .75rem; margin-top: 1.25rem; }
         .slider-controls button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--glass-border); background: var(--bg-card); color: var(--gold-light); cursor: pointer; }
         .slider-controls button:hover { border-color: var(--gold-premium); background: rgba(212,175,55,.12); }
-        .service-slider { width: 100%; }
+        .service-slider { width: 100%; padding: 1rem .5rem 1.25rem; margin: -1rem -.5rem -1.25rem; }
         .service-slider .services-grid { display: flex; gap: 1.5rem; width: 100%; min-width: 0; }
         .service-slider .services-grid > .service-card { flex: 0 0 calc((100% - 3rem) / 3); scroll-snap-align: start; }
-        .tech-slider { width: 100%; }
-        .tech-slider { scroll-snap-type: none; }
+        .tech-slider { width: 100%; padding: 1rem .5rem; margin: -1rem -.5rem; scroll-snap-type: none; }
         .tech-grid {
             display: flex;
             gap: 1.5rem;
@@ -489,6 +493,7 @@
         }
         .tech-card {
             flex: 0 0 calc((min(1400px, 100vw - 3rem) - 10.5rem) / 8);
+            height: 145px;
             background: var(--bg-card);
             border: 1px solid var(--glass-border);
             border-radius: 16px;
@@ -818,9 +823,6 @@
             .hero-visual { height: 400px; margin-top: 2rem; }
             .panel-1 { right: auto; left: 50%; transform: translateX(-50%); }
             .panel-2 { right: auto; left: 20%; }
-            .sdlc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .sdlc-card:not(:nth-child(4)):not(:last-child)::after { content: none; }
-            .sdlc-card:nth-child(odd):not(:last-child)::after { content: '\f063'; top: auto; right: 50%; bottom: -1.8rem; transform: translateX(50%); display: block; }
         }
         @media (max-width: 768px) {
             .services-grid { grid-template-columns: 1fr; }
@@ -838,8 +840,15 @@
             .timeline-dot { left: 18px !important; }
             .contact-form { padding: 2rem; }
             .booking-row { grid-template-columns: 1fr; }
-            .sdlc-grid { grid-template-columns: 1fr; }
-            .sdlc-card:nth-child(n):not(:last-child)::after { content: '\f063'; top: auto; right: 50%; bottom: -1.8rem; transform: translateX(50%); display: block; }
+            .sdlc-card { width: 100%; height: 220px; padding: 1rem; border-radius: 28px; gap: .8rem; }
+            .sdlc-card:nth-child(even) { flex-direction: row; text-align: left; }
+            .sdlc-card:not(:last-child)::after, .sdlc-card:nth-child(even):not(:last-child)::after { right: 50%; left: auto; bottom: -1.2rem; transform: translateX(50%); }
+            .sdlc-step { flex-basis: 3.75rem; width: 3.75rem; height: 3.75rem; }
+            .sdlc-step > span { font-size: 1rem; }
+            .sdlc-step i { font-size: .85rem; }
+            .sdlc-card h3 { font-size: 1rem; }
+            .sdlc-card p { font-size: .82rem; }
+            .service-card { height: 350px; padding: 2.25rem 1.75rem; }
             .home-blog-grid { grid-template-columns: 1fr; }
             .portfolio-card { flex-basis: calc(50% - .5rem); }
             .portfolio-overlay { padding: 1rem; }
@@ -979,14 +988,14 @@
             <h2 class="section-title text-center reveal-up">A Clear <span class="text-gold">SDLC Process</span></h2>
             <p class="section-subtitle text-center reveal-up delay-100">From the first discovery session to ongoing improvements, each stage has clear goals, review points and deliverables.</p>
             <div class="sdlc-grid">
-                <article class="sdlc-card reveal-up"><div class="sdlc-step"><span>01</span><i class="fas fa-compass" aria-hidden="true"></i></div><h3>Discovery &amp; Requirements</h3><p>We align on the business problem, users, project goals, constraints and success measures. We document requirements, key workflows and open questions before defining scope.</p><h4>Output</h4><p>Prioritized requirements, user journeys and a shared project brief.</p></article>
-                <article class="sdlc-card reveal-up delay-100"><div class="sdlc-step"><span>02</span><i class="fas fa-clipboard-list" aria-hidden="true"></i></div><h3>Feasibility &amp; Planning</h3><p>We assess technical dependencies, integrations, risks and delivery options. Together we agree on a practical first release, milestones, responsibilities and communication rhythm.</p><h4>Output</h4><p>Delivery roadmap, scope, estimates and milestone plan.</p></article>
-                <article class="sdlc-card reveal-up delay-200"><div class="sdlc-step"><span>03</span><i class="fas fa-drafting-compass" aria-hidden="true"></i></div><h3>UX &amp; Solution Design</h3><p>We shape the user experience and technical architecture around the agreed requirements, including data flows, system boundaries, security considerations and interface behavior.</p><h4>Output</h4><p>Reviewed designs, architecture outline and implementation plan.</p></article>
-                <article class="sdlc-card reveal-up delay-300"><div class="sdlc-step"><span>04</span><i class="fas fa-code" aria-hidden="true"></i></div><h3>Development &amp; Iteration</h3><p>We build in manageable increments, share progress regularly and review working software with you. Feedback is recorded and prioritized against the agreed goals.</p><h4>Output</h4><p>Working features delivered in reviewable milestones.</p></article>
-                <article class="sdlc-card reveal-up"><div class="sdlc-step"><span>05</span><i class="fas fa-vial" aria-hidden="true"></i></div><h3>Quality Assurance</h3><p>We verify core user flows, integrations, responsive layouts and error handling. Findings are tracked and resolved before release, with acceptance review against requirements.</p><h4>Output</h4><p>Tested release candidate and resolved launch blockers.</p></article>
-                <article class="sdlc-card reveal-up delay-100"><div class="sdlc-step"><span>06</span><i class="fas fa-rocket" aria-hidden="true"></i></div><h3>Release &amp; Deployment</h3><p>We prepare the production release, configure the deployment process and coordinate the launch. The handover covers the agreed environments, access and operating notes.</p><h4>Output</h4><p>Deployed product and project handover.</p></article>
-                <article class="sdlc-card reveal-up delay-200"><div class="sdlc-step"><span>07</span><i class="fas fa-headset" aria-hidden="true"></i></div><h3>Monitoring &amp; Support</h3><p>After launch, we can help monitor the product, address issues and support your team under an agreed maintenance arrangement.</p><h4>Output</h4><p>Support plan and a clear path for issue resolution.</p></article>
-                <article class="sdlc-card reveal-up delay-300"><div class="sdlc-step"><span>08</span><i class="fas fa-chart-line" aria-hidden="true"></i></div><h3>Continuous Improvement</h3><p>We use user feedback, product priorities and operational insights to plan the next enhancements, keeping future development tied to business outcomes.</p><h4>Output</h4><p>A prioritized improvement backlog for future releases.</p></article>
+                <article class="sdlc-card reveal-up"><div class="sdlc-step"><span>01</span><i class="fas fa-compass" aria-hidden="true"></i></div><div class="sdlc-copy"><h3>Discovery &amp; Requirements</h3><p>We align on the business problem, users, project goals, constraints and success measures. We document requirements, key workflows and open questions before defining scope.</p></div></article>
+                <article class="sdlc-card reveal-up delay-100"><div class="sdlc-step"><span>02</span><i class="fas fa-clipboard-list" aria-hidden="true"></i></div><div class="sdlc-copy"><h3>Feasibility &amp; Planning</h3><p>We assess technical dependencies, integrations, risks and delivery options. Together we agree on a practical first release, milestones, responsibilities and communication rhythm.</p></div></article>
+                <article class="sdlc-card reveal-up delay-200"><div class="sdlc-step"><span>03</span><i class="fas fa-drafting-compass" aria-hidden="true"></i></div><div class="sdlc-copy"><h3>UX &amp; Solution Design</h3><p>We shape the user experience and technical architecture around the agreed requirements, including data flows, system boundaries, security considerations and interface behavior.</p></div></article>
+                <article class="sdlc-card reveal-up delay-300"><div class="sdlc-step"><span>04</span><i class="fas fa-code" aria-hidden="true"></i></div><div class="sdlc-copy"><h3>Development &amp; Iteration</h3><p>We build in manageable increments, share progress regularly and review working software with you. Feedback is recorded and prioritized against the agreed goals.</p></div></article>
+                <article class="sdlc-card reveal-up"><div class="sdlc-step"><span>05</span><i class="fas fa-vial" aria-hidden="true"></i></div><div class="sdlc-copy"><h3>Quality Assurance</h3><p>We verify core user flows, integrations, responsive layouts and error handling. Findings are tracked and resolved before release, with acceptance review against requirements.</p></div></article>
+                <article class="sdlc-card reveal-up delay-100"><div class="sdlc-step"><span>06</span><i class="fas fa-rocket" aria-hidden="true"></i></div><div class="sdlc-copy"><h3>Release &amp; Deployment</h3><p>We prepare the production release, configure the deployment process and coordinate the launch. The handover covers the agreed environments, access and operating notes.</p></div></article>
+                <article class="sdlc-card reveal-up delay-200"><div class="sdlc-step"><span>07</span><i class="fas fa-headset" aria-hidden="true"></i></div><div class="sdlc-copy"><h3>Monitoring &amp; Support</h3><p>After launch, we can help monitor the product, address issues and support your team under an agreed maintenance arrangement.</p></div></article>
+                <article class="sdlc-card reveal-up delay-300"><div class="sdlc-step"><span>08</span><i class="fas fa-chart-line" aria-hidden="true"></i></div><div class="sdlc-copy"><h3>Continuous Improvement</h3><p>We use user feedback, product priorities and operational insights to plan the next enhancements, keeping future development tied to business outcomes.</p></div></article>
             </div>
         </div>
     </section>
@@ -1491,7 +1500,7 @@
                         if (animationFrame !== null) return;
                         const move = timestamp => {
                             if (previousFrameTime !== null) {
-                                const loopWidth = slider.scrollWidth / 2;
+                                const loopWidth = slider.querySelector('.tech-grid').scrollWidth / 2;
                                 slider.scrollLeft += (timestamp - previousFrameTime) * 0.035;
                                 if (slider.scrollLeft >= loopWidth) slider.scrollLeft -= loopWidth;
                                 if (slider.scrollLeft < 0) slider.scrollLeft += loopWidth;
