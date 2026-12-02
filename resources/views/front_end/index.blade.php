@@ -347,12 +347,16 @@
         .stat-stars { color: var(--gold-premium); font-size: .9rem; letter-spacing: 3px; margin: -.15rem 0 .45rem; }
         .stat-item p { color: var(--text-grey); }
 
-        .sdlc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
-        .sdlc-card { padding: 1.7rem; border: 1px solid var(--glass-border); border-radius: 18px; background: var(--glass-bg); }
-        .sdlc-card > span { color: var(--gold-premium); font-size: .9rem; font-weight: 800; letter-spacing: .12em; }
-        .sdlc-card h3 { color: var(--text-white); font-size: 1.15rem; margin: .8rem 0; }
-        .sdlc-card p { color: var(--text-grey); font-size: .94rem; line-height: 1.7; }
-        .sdlc-card h4 { color: var(--gold-light); font-size: .85rem; margin: 1rem 0 .35rem; text-transform: uppercase; letter-spacing: .08em; }
+        .sdlc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.25rem 1.5rem; position: relative; }
+        .sdlc-card { position: relative; padding: 1.5rem; border: 1px solid var(--glass-border); border-radius: 18px; background: linear-gradient(145deg, rgba(28,28,28,.96), rgba(15,15,15,.96)); box-shadow: 0 12px 30px rgba(0,0,0,.22); }
+        .sdlc-card:not(:nth-child(4)):not(:last-child)::after { content: '\f061'; font-family: 'Font Awesome 5 Free'; font-weight: 900; position: absolute; top: 2rem; right: -1.65rem; z-index: 1; color: var(--gold-premium); font-size: 1rem; }
+        .sdlc-step { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.15rem; }
+        .sdlc-step > span { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; flex: 0 0 2.5rem; border: 1px solid rgba(212,175,55,.5); border-radius: 50%; background: rgba(212,175,55,.1); color: var(--gold-light); font-size: .8rem; font-weight: 800; }
+        .sdlc-step i { color: var(--gold-premium); font-size: 1.15rem; }
+        .sdlc-card h3 { color: var(--text-white); font-size: 1.1rem; margin: 0 0 .7rem; }
+        .sdlc-card p { color: var(--text-grey); font-size: .9rem; line-height: 1.65; }
+        .sdlc-card h4 { display: flex; align-items: center; gap: .45rem; color: var(--gold-light); font-size: .78rem; margin: 1rem 0 .35rem; text-transform: uppercase; letter-spacing: .08em; }
+        .sdlc-card h4::before { content: '\f0a4'; font-family: 'Font Awesome 5 Free'; font-weight: 900; }
 
         .home-blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
         .home-blog-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--glass-border); border-radius: 20px; background: var(--glass-bg); color: var(--text-grey); }
@@ -366,9 +370,10 @@
 
         /* Services */
         .services-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2.5rem;
+            display: flex;
+            gap: 1.5rem;
+            width: max-content;
+            min-width: 100%;
         }
 
         .service-card {
@@ -467,12 +472,22 @@
 
         /* Tech */
         .tech-bg { background: var(--bg-sec); }
+        .moving-slider { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth; }
+        .moving-slider::-webkit-scrollbar { display: none; }
+        .slider-controls { display: flex; justify-content: flex-end; gap: .75rem; margin-top: 1.25rem; }
+        .slider-controls button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--glass-border); background: var(--bg-card); color: var(--gold-light); cursor: pointer; }
+        .slider-controls button:hover { border-color: var(--gold-premium); background: rgba(212,175,55,.12); }
+        .service-slider { width: 100%; }
+        .service-slider .services-grid > .service-card { flex: 0 0 calc((100% - 3rem) / 3); scroll-snap-align: start; }
+        .tech-slider { width: 100%; }
         .tech-grid {
-            display: grid;
-            grid-template-columns: repeat(8, 1fr);
+            display: flex;
             gap: 1.5rem;
+            width: max-content;
+            min-width: 100%;
         }
         .tech-card {
+            flex: 0 0 calc((min(1400px, 100vw - 3rem) - 10.5rem) / 8);
             background: var(--bg-card);
             border: 1px solid var(--glass-border);
             border-radius: 16px;
@@ -503,6 +518,14 @@
             transition: color 0.3s ease;
         }
         .tech-card:hover p { color: var(--text-white); }
+        .tech-card { scroll-snap-align: start; }
+        .ai-about-panel { position: relative; overflow: hidden; padding: clamp(2rem, 5vw, 4rem); border: 1px solid var(--glass-border); border-radius: 28px; background: radial-gradient(circle at 85% 15%, rgba(212,175,55,.16), transparent 36%), linear-gradient(135deg, #171717, #0b0b0b); }
+        .ai-about-grid { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 3rem; }
+        .ai-about-copy { max-width: 760px; }
+        .ai-about-copy p { color: #ccc; font-size: 1.08rem; line-height: 1.8; margin: 1rem 0; }
+        .ai-about-points { display: grid; gap: 1rem; }
+        .ai-about-point { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.25rem; border: 1px solid var(--glass-border); border-radius: 16px; background: rgba(255,255,255,.035); color: var(--text-white); font-weight: 600; }
+        .ai-about-point i { color: var(--gold-premium); font-size: 1.2rem; }
 
         /* Split Layout */
         .split-grid {
@@ -784,18 +807,23 @@
 
         /* Responsive */
         @media (max-width: 1024px) {
-            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .service-slider .services-grid > .service-card { flex-basis: calc((100% - 1.5rem) / 2); }
             .tech-grid { grid-template-columns: repeat(4, 1fr); }
+            .tech-card { flex-basis: calc((100% - 4.5rem) / 4); }
+            .ai-about-grid { grid-template-columns: 1fr; gap: 2rem; }
             .hero-title { font-size: 4rem; }
             .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
             .hero-visual { height: 400px; margin-top: 2rem; }
             .panel-1 { right: auto; left: 50%; transform: translateX(-50%); }
             .panel-2 { right: auto; left: 20%; }
             .sdlc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sdlc-card:not(:nth-child(4)):not(:last-child)::after { content: none; }
+            .sdlc-card:nth-child(odd):not(:last-child)::after { content: '\f063'; top: auto; right: 50%; bottom: -1.8rem; transform: translateX(50%); display: block; }
         }
         @media (max-width: 768px) {
             .hero-grid, .split-grid, .portfolio-grid { grid-template-columns: 1fr; gap: 3rem;}
-            .services-grid { grid-template-columns: 1fr; }
+            .service-slider .services-grid > .service-card { flex-basis: 86%; }
+            .tech-card { flex-basis: calc((100vw - 4.5rem) / 2.2); }
             .stats-grid { grid-template-columns: repeat(2, 1fr); }
             .footer-grid { grid-template-columns: 1fr; gap: 2.5rem;}
             .nav-links { display: none; }
@@ -807,6 +835,7 @@
             .contact-form { padding: 2rem; }
             .booking-row { grid-template-columns: 1fr; }
             .sdlc-grid { grid-template-columns: 1fr; }
+            .sdlc-card:nth-child(n):not(:last-child)::after { content: '\f063'; top: auto; right: 50%; bottom: -1.8rem; transform: translateX(50%); display: block; }
             .home-blog-grid { grid-template-columns: 1fr; }
             .portfolio-card { flex-basis: calc(50% - .5rem); }
             .portfolio-overlay { padding: 1rem; }
@@ -892,6 +921,27 @@
         </div>
     </section>
 
+    <!-- About Us -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="ai-about-panel reveal-up">
+                <div class="ai-about-grid">
+                    <div class="ai-about-copy">
+                        <h2 class="section-title">Pioneering <span class="text-gold">AI Development</span></h2>
+                        <p>Ather Digital Hub is a pioneer in bringing practical AI development to businesses. We design, build and deploy custom AI-powered applications shaped around the way each organization works.</p>
+                        <p>From intelligent assistants and workflow automation to industry-specific platforms, we help businesses put AI to work in ways that fit their teams, customers and goals.</p>
+                        <a href="#contact" class="btn btn-gold" style="margin-top: .75rem;">Explore AI for Your Business</a>
+                    </div>
+                    <div class="ai-about-points">
+                        <div class="ai-about-point"><i class="fas fa-brain" aria-hidden="true"></i><span>Custom AI built around your business</span></div>
+                        <div class="ai-about-point"><i class="fas fa-cubes" aria-hidden="true"></i><span>Applications for every industry and team</span></div>
+                        <div class="ai-about-point"><i class="fas fa-cloud-upload-alt" aria-hidden="true"></i><span>Deployment and integration support</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Client results -->
     <div class="stats" id="client-results">
         <div class="container stats-grid">
@@ -908,7 +958,7 @@
             </div>
             <div class="stat-item reveal-up delay-200">
                 <i class="fas fa-check-circle"></i>
-                <div class="stat-num" data-count="350">350</div>
+                <div class="stat-num" data-count="179">179</div>
                 <p>Projects Delivered</p>
             </div>
             <div class="stat-item reveal-up delay-300">
@@ -925,14 +975,14 @@
             <h2 class="section-title text-center reveal-up">A Clear <span class="text-gold">SDLC Process</span></h2>
             <p class="section-subtitle text-center reveal-up delay-100">From the first discovery session to ongoing improvements, each stage has clear goals, review points and deliverables.</p>
             <div class="sdlc-grid">
-                <article class="sdlc-card reveal-up"><span>01</span><h3>Discovery &amp; Requirements</h3><p>We align on the business problem, users, project goals, constraints and success measures. We document requirements, key workflows and open questions before defining scope.</p><h4>Output</h4><p>Prioritized requirements, user journeys and a shared project brief.</p></article>
-                <article class="sdlc-card reveal-up delay-100"><span>02</span><h3>Feasibility &amp; Planning</h3><p>We assess technical dependencies, integrations, risks and delivery options. Together we agree on a practical first release, milestones, responsibilities and communication rhythm.</p><h4>Output</h4><p>Delivery roadmap, scope, estimates and milestone plan.</p></article>
-                <article class="sdlc-card reveal-up delay-200"><span>03</span><h3>UX &amp; Solution Design</h3><p>We shape the user experience and technical architecture around the agreed requirements, including data flows, system boundaries, security considerations and interface behavior.</p><h4>Output</h4><p>Reviewed designs, architecture outline and implementation plan.</p></article>
-                <article class="sdlc-card reveal-up delay-300"><span>04</span><h3>Development &amp; Iteration</h3><p>We build in manageable increments, share progress regularly and review working software with you. Feedback is recorded and prioritized against the agreed goals.</p><h4>Output</h4><p>Working features delivered in reviewable milestones.</p></article>
-                <article class="sdlc-card reveal-up"><span>05</span><h3>Quality Assurance</h3><p>We verify core user flows, integrations, responsive layouts and error handling. Findings are tracked and resolved before release, with acceptance review against requirements.</p><h4>Output</h4><p>Tested release candidate and resolved launch blockers.</p></article>
-                <article class="sdlc-card reveal-up delay-100"><span>06</span><h3>Release &amp; Deployment</h3><p>We prepare the production release, configure the deployment process and coordinate the launch. The handover covers the agreed environments, access and operating notes.</p><h4>Output</h4><p>Deployed product and project handover.</p></article>
-                <article class="sdlc-card reveal-up delay-200"><span>07</span><h3>Monitoring &amp; Support</h3><p>After launch, we can help monitor the product, address issues and support your team under an agreed maintenance arrangement.</p><h4>Output</h4><p>Support plan and a clear path for issue resolution.</p></article>
-                <article class="sdlc-card reveal-up delay-300"><span>08</span><h3>Continuous Improvement</h3><p>We use user feedback, product priorities and operational insights to plan the next enhancements, keeping future development tied to business outcomes.</p><h4>Output</h4><p>A prioritized improvement backlog for future releases.</p></article>
+                <article class="sdlc-card reveal-up"><div class="sdlc-step"><span>01</span><i class="fas fa-compass" aria-hidden="true"></i></div><h3>Discovery &amp; Requirements</h3><p>We align on the business problem, users, project goals, constraints and success measures. We document requirements, key workflows and open questions before defining scope.</p><h4>Output</h4><p>Prioritized requirements, user journeys and a shared project brief.</p></article>
+                <article class="sdlc-card reveal-up delay-100"><div class="sdlc-step"><span>02</span><i class="fas fa-clipboard-list" aria-hidden="true"></i></div><h3>Feasibility &amp; Planning</h3><p>We assess technical dependencies, integrations, risks and delivery options. Together we agree on a practical first release, milestones, responsibilities and communication rhythm.</p><h4>Output</h4><p>Delivery roadmap, scope, estimates and milestone plan.</p></article>
+                <article class="sdlc-card reveal-up delay-200"><div class="sdlc-step"><span>03</span><i class="fas fa-drafting-compass" aria-hidden="true"></i></div><h3>UX &amp; Solution Design</h3><p>We shape the user experience and technical architecture around the agreed requirements, including data flows, system boundaries, security considerations and interface behavior.</p><h4>Output</h4><p>Reviewed designs, architecture outline and implementation plan.</p></article>
+                <article class="sdlc-card reveal-up delay-300"><div class="sdlc-step"><span>04</span><i class="fas fa-code" aria-hidden="true"></i></div><h3>Development &amp; Iteration</h3><p>We build in manageable increments, share progress regularly and review working software with you. Feedback is recorded and prioritized against the agreed goals.</p><h4>Output</h4><p>Working features delivered in reviewable milestones.</p></article>
+                <article class="sdlc-card reveal-up"><div class="sdlc-step"><span>05</span><i class="fas fa-vial" aria-hidden="true"></i></div><h3>Quality Assurance</h3><p>We verify core user flows, integrations, responsive layouts and error handling. Findings are tracked and resolved before release, with acceptance review against requirements.</p><h4>Output</h4><p>Tested release candidate and resolved launch blockers.</p></article>
+                <article class="sdlc-card reveal-up delay-100"><div class="sdlc-step"><span>06</span><i class="fas fa-rocket" aria-hidden="true"></i></div><h3>Release &amp; Deployment</h3><p>We prepare the production release, configure the deployment process and coordinate the launch. The handover covers the agreed environments, access and operating notes.</p><h4>Output</h4><p>Deployed product and project handover.</p></article>
+                <article class="sdlc-card reveal-up delay-200"><div class="sdlc-step"><span>07</span><i class="fas fa-headset" aria-hidden="true"></i></div><h3>Monitoring &amp; Support</h3><p>After launch, we can help monitor the product, address issues and support your team under an agreed maintenance arrangement.</p><h4>Output</h4><p>Support plan and a clear path for issue resolution.</p></article>
+                <article class="sdlc-card reveal-up delay-300"><div class="sdlc-step"><span>08</span><i class="fas fa-chart-line" aria-hidden="true"></i></div><h3>Continuous Improvement</h3><p>We use user feedback, product priorities and operational insights to plan the next enhancements, keeping future development tied to business outcomes.</p><h4>Output</h4><p>A prioritized improvement backlog for future releases.</p></article>
             </div>
         </div>
     </section>
@@ -943,6 +993,7 @@
             <h2 class="section-title text-center reveal-up">Premium <span class="text-gold">Services</span></h2>
             <p class="section-subtitle text-center reveal-up delay-100">Comprehensive technical solutions engineered to perfection.</p>
             
+            <div class="moving-slider service-slider" id="services-slider" data-moving-slider aria-label="Our services">
             <div class="services-grid">
                 @foreach($services as $slug => $service)
                 <div class="service-card reveal-up" style="transition-delay: {{ ($loop->index % 3) * 100 }}ms;">
@@ -956,6 +1007,11 @@
                     </a>
                 </div>
                 @endforeach
+            </div>
+            </div>
+            <div class="slider-controls" aria-label="Services slider controls">
+                <button type="button" data-slide="previous" data-slider-target="services-slider" aria-label="Show previous services"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+                <button type="button" data-slide="next" data-slider-target="services-slider" aria-label="Show next services"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
             </div>
             
             <div class="text-center reveal-up delay-300" style="margin-top: 4rem;">
@@ -993,6 +1049,7 @@
             <h2 class="section-title text-center reveal-up">Enterprise <span class="text-gold">Technologies</span></h2>
             <p class="section-subtitle text-center reveal-up delay-100">We utilize a modern, secure, and scalable tech stack.</p>
             
+            <div class="moving-slider tech-slider" id="technologies-slider" data-moving-slider aria-label="Technology stack">
             <div class="tech-grid">
                 @foreach($technologies as $index => $tech)
                 <div class="tech-card reveal-scale" style="transition-delay: {{ ($index % 8) * 50 }}ms;">
@@ -1000,6 +1057,11 @@
                     <p>{{ $tech['name'] }}</p>
                 </div>
                 @endforeach
+            </div>
+            </div>
+            <div class="slider-controls" aria-label="Technology slider controls">
+                <button type="button" data-slide="previous" data-slider-target="technologies-slider" aria-label="Show previous technologies"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+                <button type="button" data-slide="next" data-slider-target="technologies-slider" aria-label="Show next technologies"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
             </div>
         </div>
     </section>
@@ -1010,7 +1072,7 @@
             <h2 class="section-title text-center reveal-up">Products We Can <span class="text-gold">Build</span></h2>
             <p class="section-subtitle text-center reveal-up delay-100">A few examples of solution types we develop. Ask us for relevant project examples and references during a consultation.</p>
             
-            <div class="product-slider" id="product-slider" aria-label="Products we can build">
+            <div class="product-slider" id="product-slider" data-moving-slider aria-label="Products we can build">
             <div class="portfolio-grid">
                 <div class="portfolio-card reveal-up">
                     <div class="portfolio-img"></div>
@@ -1087,14 +1149,14 @@
             </div>
             </div>
             <div class="product-slider-controls" aria-label="Product slider controls">
-                <button type="button" data-slide="previous" aria-label="Show previous products"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
-                <button type="button" data-slide="next" aria-label="Show next products"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                <button type="button" data-slide="previous" data-slider-target="product-slider" aria-label="Show previous products"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+                <button type="button" data-slide="next" data-slider-target="product-slider" aria-label="Show next products"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
             </div>
         </div>
     </section>
 
     <!-- Why Choose Us -->
-    <section class="section tech-bg" id="about">
+    <section class="section tech-bg" id="why-ather">
         <div class="container split-grid">
             <div class="reveal-up">
                 <h2 class="section-title">Why Choose <br><span class="text-gold">Ather Digital</span></h2>
@@ -1390,55 +1452,45 @@
             const animatedElements = document.querySelectorAll('.reveal-up, .reveal-scale');
             animatedElements.forEach(el => observer.observe(el));
 
-            const productSlider = document.getElementById('product-slider');
-            const sliderSection = productSlider?.closest('#portfolio');
-            const sliderControls = document.querySelector('.product-slider-controls');
             const reducedMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-            let sliderTimer = null;
-            const stopSlider = () => {
-                if (sliderTimer) window.clearInterval(sliderTimer);
-                sliderTimer = null;
-            };
-            const advanceSlider = (behavior = 'smooth') => {
-                if (!productSlider) return;
-                const atEnd = productSlider.scrollLeft + productSlider.clientWidth >= productSlider.scrollWidth - 24;
-                productSlider.scrollTo({
-                    left: atEnd ? 0 : productSlider.scrollLeft + productSlider.clientWidth,
-                    behavior: reducedMotionPreference.matches ? 'auto' : behavior,
-                });
-            };
-            const startSlider = () => {
-                if (!productSlider || sliderTimer || reducedMotionPreference.matches || document.hidden) return;
-                sliderTimer = window.setInterval(() => advanceSlider(), 4500);
-            };
+            document.querySelectorAll('[data-moving-slider]').forEach(slider => {
+                const section = slider.closest('section');
+                const controls = section?.querySelector('.slider-controls, .product-slider-controls');
+                let timer = null;
+                const stop = () => { window.clearInterval(timer); timer = null; };
+                const start = () => {
+                    if (timer || reducedMotionPreference.matches || document.hidden || !section) return;
+                    timer = window.setInterval(() => {
+                        const atEnd = slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 24;
+                        slider.scrollTo({
+                            left: atEnd ? 0 : slider.scrollLeft + slider.clientWidth,
+                            behavior: reducedMotionPreference.matches ? 'auto' : 'smooth',
+                        });
+                    }, 4500);
+                };
 
-            document.querySelectorAll('[data-slide]').forEach(button => {
-                button.addEventListener('click', () => {
-                    if (!productSlider) return;
-                    const direction = button.dataset.slide === 'next' ? 1 : -1;
-                    productSlider.scrollBy({ left: direction * productSlider.clientWidth, behavior: 'smooth' });
-                });
-            });
-
-            if (productSlider && sliderSection && sliderControls) {
-                [productSlider, sliderControls].forEach(element => {
-                    element.addEventListener('mouseenter', stopSlider);
-                    element.addEventListener('mouseleave', startSlider);
-                    element.addEventListener('focusin', stopSlider);
-                    element.addEventListener('focusout', event => {
-                        if (!element.contains(event.relatedTarget)) startSlider();
+                controls?.querySelectorAll(`[data-slider-target="${slider.id}"]`).forEach(button => {
+                    button.addEventListener('click', () => {
+                        const direction = button.dataset.slide === 'next' ? 1 : -1;
+                        slider.scrollBy({ left: direction * slider.clientWidth, behavior: reducedMotionPreference.matches ? 'auto' : 'smooth' });
                     });
                 });
-                document.addEventListener('visibilitychange', () => document.hidden ? stopSlider() : startSlider());
+
+                [slider, controls].filter(Boolean).forEach(element => {
+                    element.addEventListener('mouseenter', stop);
+                    element.addEventListener('mouseleave', start);
+                    element.addEventListener('focusin', stop);
+                    element.addEventListener('focusout', event => {
+                        if (!element.contains(event.relatedTarget)) start();
+                    });
+                });
                 if ('IntersectionObserver' in window) {
-                    const sliderVisibilityObserver = new IntersectionObserver(entries => {
-                        entries[0].isIntersecting ? startSlider() : stopSlider();
-                    }, { threshold: 0.2 });
-                    sliderVisibilityObserver.observe(sliderSection);
+                    new IntersectionObserver(entries => entries[0].isIntersecting ? start() : stop(), { threshold: 0.2 }).observe(section);
                 } else {
-                    startSlider();
+                    start();
                 }
-            }
+                document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+            });
 
             const counters = document.querySelectorAll('.stat-num[data-count]');
             const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
