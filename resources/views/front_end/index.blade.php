@@ -35,8 +35,52 @@
     <style>
         @font-face { font-family: 'Font Awesome 5 Free'; font-style: normal; font-weight: 900; font-display: swap; src: url("{{ asset('admin_assets/plugins/global/fonts/fa-solid-900.woff2') }}") format('woff2'); }
         @font-face { font-family: 'Font Awesome 5 Brands'; font-style: normal; font-weight: 400; font-display: swap; src: url("{{ asset('admin_assets/plugins/global/fonts/fa-brands-400.woff2') }}") format('woff2'); }
-        .fas, .fa { font-family: 'Font Awesome 5 Free'; font-style: normal; font-weight: 900; }
-        .fab { font-family: 'Font Awesome 5 Brands'; font-style: normal; font-weight: 400; }
+        .fa, .fas, .fab { display: inline-block; font-style: normal; font-variant: normal; line-height: 1; text-rendering: auto; -webkit-font-smoothing: antialiased; }
+        .fas, .fa { font-family: 'Font Awesome 5 Free'; font-weight: 900; }
+        .fab { font-family: 'Font Awesome 5 Brands'; font-weight: 400; }
+        .fa-arrow-left:before { content: "\f060"; }
+        .fa-arrow-right:before { content: "\f061"; }
+        .fa-aws:before { content: "\f375"; }
+        .fa-brain:before { content: "\f5dc"; }
+        .fa-chart-line:before { content: "\f201"; }
+        .fa-check:before { content: "\f00c"; }
+        .fa-check-circle:before { content: "\f058"; }
+        .fa-clipboard-list:before { content: "\f46d"; }
+        .fa-cloud:before { content: "\f0c2"; }
+        .fa-cloud-upload-alt:before { content: "\f382"; }
+        .fa-code:before { content: "\f121"; }
+        .fa-compass:before { content: "\f14e"; }
+        .fa-cubes:before { content: "\f1b3"; }
+        .fa-database:before { content: "\f1c0"; }
+        .fa-docker:before { content: "\f395"; }
+        .fa-drafting-compass:before { content: "\f568"; }
+        .fa-envelope:before { content: "\f0e0"; }
+        .fa-globe:before { content: "\f0ac"; }
+        .fa-google:before { content: "\f1a0"; }
+        .fa-headset:before { content: "\f590"; }
+        .fa-laptop-code:before { content: "\f5fc"; }
+        .fa-laravel:before { content: "\f3bd"; }
+        .fa-linux:before { content: "\f17c"; }
+        .fa-memory:before { content: "\f538"; }
+        .fa-microsoft:before { content: "\f3ca"; }
+        .fa-mobile:before { content: "\f10b"; }
+        .fa-mobile-alt:before { content: "\f3cd"; }
+        .fa-node-js:before { content: "\f3d3"; }
+        .fa-paper-plane:before { content: "\f1d8"; }
+        .fa-phone-alt:before { content: "\f879"; }
+        .fa-php:before { content: "\f457"; }
+        .fa-quote-left:before { content: "\f10d"; }
+        .fa-react:before { content: "\f41b"; }
+        .fa-robot:before { content: "\f544"; }
+        .fa-rocket:before { content: "\f135"; }
+        .fa-server:before { content: "\f233"; }
+        .fa-shield-alt:before { content: "\f3ed"; }
+        .fa-star:before { content: "\f005"; }
+        .fa-user:before { content: "\f007"; }
+        .fa-users:before { content: "\f0c0"; }
+        .fa-vial:before { content: "\f492"; }
+        .fa-vuejs:before { content: "\f41f"; }
+        .fa-window-maximize:before { content: "\f2d0"; }
         :root {
             --bg-main: #050505;
             --bg-sec: #111111;
@@ -191,6 +235,7 @@
 
         .nav-logo img {
             height: 42px;
+            width: auto;
             filter: brightness(0) invert(1);
             transition: transform 0.3s ease;
         }
@@ -290,16 +335,14 @@
         .hero-title {
             font-size: clamp(3.1rem, 4.2vw, 4.25rem);
             margin-bottom: 1.25rem;
-            background: linear-gradient(180deg, #FFFFFF 0%, #A0A0A0 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--text-white);
+            -webkit-text-fill-color: var(--text-white);
             line-height: 1.08;
         }
 
         .hero-title span {
-            background: linear-gradient(135deg, var(--gold-light), var(--gold-premium));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--gold-premium);
+            -webkit-text-fill-color: var(--gold-premium);
         }
 
         .hero-desc {
@@ -486,13 +529,15 @@
         .service-slider { width: 100%; padding: 1.5rem .5rem; margin: -1.5rem -.5rem; }
         .service-slider .services-grid { display: flex; gap: 1.5rem; width: 100%; min-width: 0; }
         .service-slider .services-grid > .service-card { flex: 0 0 calc((100% - 3rem) / 3); scroll-snap-align: start; }
-        .tech-slider { width: 100%; padding: 1.5rem .5rem; margin: -1.5rem -.5rem; scroll-snap-type: none; }
+        .tech-slider { width: 100%; padding: 1.5rem .5rem; margin: -1.5rem -.5rem; overflow: hidden; scroll-snap-type: none; }
         .tech-grid {
             display: flex;
             gap: 1.5rem;
             width: max-content;
             min-width: 100%;
+            will-change: transform;
         }
+        .tech-group { display: flex; flex: 0 0 auto; gap: 1.5rem; }
         .tech-card {
             flex: 0 0 calc((min(1400px, 100vw - 3rem) - 10.5rem) / 8);
             height: 145px;
@@ -688,7 +733,7 @@
             gap: 4rem;
             margin-bottom: 4rem;
         }
-        .footer-logo { height: 45px; margin-bottom: 2rem; filter: brightness(0) invert(1); }
+        .footer-logo { width: auto; height: 45px; margin-bottom: 2rem; filter: brightness(0) invert(1); }
         .footer-title { color: var(--text-white); font-size: 1.3rem; margin-bottom: 2rem; font-weight: 700; }
         .footer-links { list-style: none; }
         .footer-links li { margin-bottom: 1rem; }
@@ -864,7 +909,7 @@
     <nav class="navbar" id="navbar">
         <div class="container nav-container">
             <a href="/" class="nav-logo">
-                <img src="{{ URL::asset('img/logo.webp') }}" alt="Ather Digital Hub" width="600" height="322" decoding="async">
+                <img src="{{ URL::asset('img/logo-180.webp') }}" alt="Ather Digital Hub" width="80" height="43" decoding="async">
             </a>
             <div class="nav-links">
                 <a href="#home" class="nav-link active">Home</a>
@@ -1007,8 +1052,8 @@
                     </div>
                     <h3 class="service-title">{{ $service['title'] }}</h3>
                     <p class="service-desc">{{ $service['summary'] }}</p>
-                    <a href="{{ route('services.show', $slug) }}" class="service-link">
-                        Read More <i class="fas fa-arrow-right"></i>
+                    <a href="{{ route('services.show', $slug) }}" class="service-link" aria-label="Learn more about {{ $service['title'] }}">
+                        Learn about {{ $service['title'] }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
                     </a>
                 </div>
                 @endforeach
@@ -1056,12 +1101,22 @@
             
             <div class="moving-slider tech-slider" id="technologies-slider" data-moving-slider aria-label="Technology stack">
             <div class="tech-grid">
+                <div class="tech-group">
                 @foreach($technologies as $index => $tech)
-                <div class="tech-card reveal-scale" style="transition-delay: {{ ($index % 8) * 50 }}ms;">
+                <div class="tech-card">
                     <i class="{{ $tech['icon'] }}"></i>
                     <p>{{ $tech['name'] }}</p>
                 </div>
                 @endforeach
+                </div>
+                <div class="tech-group" aria-hidden="true">
+                @foreach($technologies as $tech)
+                <div class="tech-card">
+                    <i class="{{ $tech['icon'] }}"></i>
+                    <p>{{ $tech['name'] }}</p>
+                </div>
+                @endforeach
+                </div>
             </div>
             </div>
             <div class="slider-controls" aria-label="Technology slider controls">
@@ -1381,7 +1436,7 @@
         <div class="container reveal-up">
             <div class="footer-grid">
                 <div>
-                    <img src="{{ URL::asset('img/logo.webp') }}" alt="Ather Digital Hub" class="footer-logo" width="600" height="322" loading="lazy" decoding="async">
+                    <img src="{{ URL::asset('img/logo-180.webp') }}" alt="Ather Digital Hub" class="footer-logo" width="84" height="45" loading="lazy" decoding="async">
                     <p style="color: #888; font-size: 0.95rem; line-height: 1.8;">We build custom software, SaaS products, web and mobile applications, and AI agents for growing businesses.</p>
                 </div>
                 <div>
@@ -1491,19 +1546,24 @@
                 const serviceTrack = isServiceSlider ? slider.querySelector('.services-grid') : null;
                 const serviceCard = serviceTrack?.querySelector('.service-card');
                 const serviceGap = serviceTrack ? parseFloat(window.getComputedStyle(serviceTrack).columnGap) || 0 : 0;
-                const serviceStep = serviceCard ? serviceCard.getBoundingClientRect().width + serviceGap : slider.clientWidth;
-                let technologyLoopWidth = 0;
-                if (isTechnologySlider) {
-                    const track = slider.querySelector('.tech-grid');
-                    Array.from(track?.children || []).forEach(card => {
-                        const duplicate = card.cloneNode(true);
-                        duplicate.classList.remove('reveal-scale', 'active');
-                        duplicate.setAttribute('aria-hidden', 'true');
-                        track.appendChild(duplicate);
+                let serviceStep = 0;
+                if (serviceCard) {
+                    window.requestAnimationFrame(() => {
+                        serviceStep = serviceCard.getBoundingClientRect().width + serviceGap;
                     });
-                    technologyLoopWidth = track ? track.scrollWidth / 2 : 0;
+                }
+                const technologyTrack = isTechnologySlider ? slider.querySelector('.tech-grid') : null;
+                let technologyLoopWidth = 0;
+                let technologyOffset = 0;
+                if (isTechnologySlider) {
+                    const firstGroup = technologyTrack?.firstElementChild;
+                    const updateTechnologyWidth = () => {
+                        const gap = technologyTrack ? parseFloat(window.getComputedStyle(technologyTrack).columnGap) || 0 : 0;
+                        technologyLoopWidth = firstGroup ? firstGroup.getBoundingClientRect().width + gap : 0;
+                    };
+                    window.requestAnimationFrame(updateTechnologyWidth);
                     window.addEventListener('resize', () => {
-                        technologyLoopWidth = track ? track.scrollWidth / 2 : 0;
+                        window.requestAnimationFrame(updateTechnologyWidth);
                     }, { passive: true });
                 }
                 let timer = null;
@@ -1521,10 +1581,9 @@
                     if (isTechnologySlider) {
                         if (animationFrame !== null) return;
                         const move = timestamp => {
-                            if (previousFrameTime !== null) {
-                                slider.scrollLeft += (timestamp - previousFrameTime) * 0.07;
-                                if (slider.scrollLeft >= technologyLoopWidth) slider.scrollLeft -= technologyLoopWidth;
-                                if (slider.scrollLeft < 0) slider.scrollLeft += technologyLoopWidth;
+                            if (previousFrameTime !== null && technologyLoopWidth > 0) {
+                                technologyOffset = (technologyOffset + (timestamp - previousFrameTime) * 0.07) % technologyLoopWidth;
+                                technologyTrack.style.transform = `translate3d(${-technologyOffset}px, 0, 0)`;
                             }
                             previousFrameTime = timestamp;
                             animationFrame = window.requestAnimationFrame(move);
@@ -1546,7 +1605,11 @@
                 controls?.querySelectorAll(`[data-slider-target="${slider.id}"]`).forEach(button => {
                     button.addEventListener('click', () => {
                         const direction = button.dataset.slide === 'next' ? 1 : -1;
-                        if (isServiceSlider) {
+                        if (isTechnologySlider && technologyLoopWidth) {
+                            technologyOffset = (technologyOffset + direction * slider.clientWidth) % technologyLoopWidth;
+                            if (technologyOffset < 0) technologyOffset += technologyLoopWidth;
+                            technologyTrack.style.transform = `translate3d(${-technologyOffset}px, 0, 0)`;
+                        } else if (isServiceSlider) {
                             const atEnd = slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 24;
                             const atStart = slider.scrollLeft <= 24;
                             if (direction > 0 && atEnd) slider.scrollTo({ left: 0, behavior: 'smooth' });
