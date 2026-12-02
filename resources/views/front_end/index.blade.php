@@ -26,15 +26,17 @@
     <!-- Google Web Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
     
-    <!-- Icon Font Stylesheet -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-    
-    <!-- Cloudflare Turnstile Captcha -->
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <link rel="preload" href="{{ asset('admin_assets/plugins/global/fonts/fa-solid-900.woff2') }}" as="font" type="font/woff2" crossorigin>
     
     <style>
+        @font-face { font-family: 'Font Awesome 5 Free'; font-style: normal; font-weight: 900; font-display: swap; src: url("{{ asset('admin_assets/plugins/global/fonts/fa-solid-900.woff2') }}") format('woff2'); }
+        @font-face { font-family: 'Font Awesome 5 Brands'; font-style: normal; font-weight: 400; font-display: swap; src: url("{{ asset('admin_assets/plugins/global/fonts/fa-brands-400.woff2') }}") format('woff2'); }
+        .fas, .fa { font-family: 'Font Awesome 5 Free'; font-style: normal; font-weight: 900; }
+        .fab { font-family: 'Font Awesome 5 Brands'; font-style: normal; font-weight: 400; }
         :root {
             --bg-main: #050505;
             --bg-sec: #111111;
@@ -380,7 +382,7 @@
             background: var(--glass-bg);
             border: 1px solid var(--glass-border);
             border-radius: 24px;
-            padding: 3rem 2.5rem;
+            padding: 2.5rem 2rem;
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
@@ -388,7 +390,7 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            height: 370px;
+            height: 400px;
             cursor: pointer;
         }
 
@@ -423,7 +425,7 @@
             justify-content: center;
             color: var(--gold-premium);
             font-size: 1.8rem;
-            margin-bottom: 2rem;
+            margin-bottom: 1.25rem;
             border: 1px solid var(--glass-border);
             transition: transform 0.5s ease;
         }
@@ -435,7 +437,7 @@
 
         .service-title {
             font-size: 1.4rem;
-            margin-bottom: 1rem;
+            margin-bottom: .65rem;
             transition: color 0.3s ease;
         }
 
@@ -445,13 +447,13 @@
 
         .service-desc {
             font-size: 1rem;
-            margin-bottom: 1.25rem;
-            flex-grow: 1;
+            margin-bottom: .75rem;
+            flex: 0 0 auto;
             color: #aaa;
-            line-height: 1.7;
+            line-height: 1.5;
             display: -webkit-box;
             -webkit-box-orient: vertical;
-            -webkit-line-clamp: 4;
+            -webkit-line-clamp: 3;
             overflow: hidden;
         }
         
@@ -481,10 +483,10 @@
         .slider-controls { display: flex; justify-content: flex-end; gap: .75rem; margin-top: 1.25rem; }
         .slider-controls button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--glass-border); background: var(--bg-card); color: var(--gold-light); cursor: pointer; }
         .slider-controls button:hover { border-color: var(--gold-premium); background: rgba(212,175,55,.12); }
-        .service-slider { width: 100%; padding: 1rem .5rem 1.25rem; margin: -1rem -.5rem -1.25rem; }
+        .service-slider { width: 100%; padding: 1.5rem .5rem; margin: -1.5rem -.5rem; }
         .service-slider .services-grid { display: flex; gap: 1.5rem; width: 100%; min-width: 0; }
         .service-slider .services-grid > .service-card { flex: 0 0 calc((100% - 3rem) / 3); scroll-snap-align: start; }
-        .tech-slider { width: 100%; padding: 1rem .5rem; margin: -1rem -.5rem; scroll-snap-type: none; }
+        .tech-slider { width: 100%; padding: 1.5rem .5rem; margin: -1.5rem -.5rem; scroll-snap-type: none; }
         .tech-grid {
             display: flex;
             gap: 1.5rem;
@@ -594,20 +596,9 @@
             width: 100%;
             aspect-ratio: 16 / 9;
             flex: 0 0 auto;
+            object-fit: cover;
             background: linear-gradient(135deg, var(--bg-sec) 0%, #1a1a1a 100%);
-            background-size: cover;
-            background-position: center;
         }
-        
-        /* Unsplash placeholders for Portfolio */
-        .portfolio-card:nth-child(1) .portfolio-img { background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1200'); }
-        .portfolio-card:nth-child(2) .portfolio-img { background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200'); }
-        .portfolio-card:nth-child(3) .portfolio-img { background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=1200'); }
-        .portfolio-card:nth-child(4) .portfolio-img { background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=1200'); }
-        .portfolio-card:nth-child(5) .portfolio-img { background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=1200'); }
-        .portfolio-card:nth-child(6) .portfolio-img { background-image: url('https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&q=80&w=1200'); }
-        .portfolio-card:nth-child(7) .portfolio-img { background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=1200'); } /* Fixed broken hotel image */
-        .portfolio-card:nth-child(8) .portfolio-img { background-image: url('https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&q=80&w=1200'); }
 
         .portfolio-overlay {
             padding: 1.5rem;
@@ -848,7 +839,7 @@
             .sdlc-step i { font-size: .85rem; }
             .sdlc-card h3 { font-size: 1rem; }
             .sdlc-card p { font-size: .82rem; }
-            .service-card { height: 350px; padding: 2.25rem 1.75rem; }
+            .service-card { height: 380px; padding: 2rem 1.5rem; }
             .home-blog-grid { grid-template-columns: 1fr; }
             .portfolio-card { flex-basis: calc(50% - .5rem); }
             .portfolio-overlay { padding: 1rem; }
@@ -870,10 +861,10 @@
 
 <body>
     <!-- Navbar -->
-    <nav class="navbar reveal-up" id="navbar">
+    <nav class="navbar" id="navbar">
         <div class="container nav-container">
             <a href="/" class="nav-logo">
-                <img src="{{ URL::asset('img/logo.png') }}" alt="Ather Digital Hub">
+                <img src="{{ URL::asset('img/logo.webp') }}" alt="Ather Digital Hub" width="600" height="322" decoding="async">
             </a>
             <div class="nav-links">
                 <a href="#home" class="nav-link active">Home</a>
@@ -888,10 +879,11 @@
         </div>
     </nav>
 
+    <main id="main-content">
     <!-- Hero -->
     <section class="hero" id="home">
         <div class="container hero-grid">
-            <div class="hero-content reveal-up delay-100">
+            <div class="hero-content">
                 <h1 class="hero-title">Custom Software<br><span>SaaS &amp; AI Products</span><br>for Your Business</h1>
                 <p class="hero-desc">We plan and build SaaS platforms, custom web and mobile applications, and AI agents around real business needs. Work with a product development team serving clients in the USA, UK, UAE and Pakistan.</p>
                 <div class="hero-btns">
@@ -899,10 +891,10 @@
                     <a href="#portfolio" class="btn btn-outline">View Portfolio</a>
                 </div>
             </div>
-            <div class="hero-visual reveal-scale delay-300">
+            <div class="hero-visual">
                 <div class="glass-panel panel-1">
                     <i class="fas fa-shield-alt text-gold" style="font-size: 3.5rem; margin-bottom: 25px;"></i>
-                    <h3 style="font-size: 1.5rem; margin-bottom: 20px;">Thoughtful Engineering</h3>
+                    <h2 style="font-size: 1.5rem; margin-bottom: 20px;">Thoughtful Engineering</h2>
                     
                     <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:0.95rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 12px; width: 100%;">
                         <span style="color: #aaa;">Encryption</span>
@@ -921,14 +913,14 @@
                     <div style="padding: 25px; display: flex; align-items: center; gap: 20px; width: 100%;">
                         <i class="fas fa-server text-gold" style="font-size: 2.5rem;"></i>
                         <div>
-                            <h4 style="font-size: 1.2rem; margin-bottom: 5px;">Ready to grow</h4>
+                            <h3 style="font-size: 1.2rem; margin-bottom: 5px;">Ready to grow</h3>
                             <p style="font-size: 0.95rem; margin:0; color: #aaa;">Architecture shaped to your needs</p>
                         </div>
                     </div>
                 </div>
                 <div class="glass-panel panel-3">
                     <i class="fas fa-chart-line text-gold" style="font-size: 3rem; margin-bottom: 20px;"></i>
-                    <h4 style="font-size: 1.2rem;">Practical AI</h4>
+                    <h3 style="font-size: 1.2rem;">Practical AI</h3>
                 </div>
             </div>
         </div>
@@ -943,7 +935,7 @@
                         <h2 class="section-title">Pioneering <span class="text-gold">AI Development</span></h2>
                         <p>Ather Digital Hub is a pioneer in bringing practical AI development to businesses. We design, build and deploy custom AI-powered applications shaped around the way each organization works.</p>
                         <p>From intelligent assistants and workflow automation to industry-specific platforms, we help businesses put AI to work in ways that fit their teams, customers and goals.</p>
-                        <a href="#contact" class="btn btn-gold" style="margin-top: .75rem;">Explore AI for Your Business</a>
+                        <a href="#contact" class="btn btn-gold" style="margin-top: .75rem;">Get Free Consultation</a>
                     </div>
                     <div class="ai-about-points">
                         <div class="ai-about-point"><i class="fas fa-brain" aria-hidden="true"></i><span>Custom AI built around your business</span></div>
@@ -1088,7 +1080,7 @@
             <div class="product-slider" id="product-slider" data-moving-slider aria-label="Products we can build">
             <div class="portfolio-grid">
                 <div class="portfolio-card reveal-up">
-                    <div class="portfolio-img"></div>
+                    <img class="portfolio-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;q=65&amp;w=800" alt="Analytics dashboard on a computer screen" width="800" height="450" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
                         <span class="portfolio-tag">SaaS</span>
                         <h3 class="portfolio-title">Subscription Platforms</h3>
@@ -1097,7 +1089,7 @@
                     </div>
                 </div>
                 <div class="portfolio-card reveal-up delay-100">
-                    <div class="portfolio-img"></div>
+                    <img class="portfolio-img" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;q=65&amp;w=800" alt="Business analytics displayed on a laptop" width="800" height="450" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
                         <span class="portfolio-tag">Business systems</span>
                         <h3 class="portfolio-title">Customer &amp; Operations Portals</h3>
@@ -1106,7 +1098,7 @@
                     </div>
                 </div>
                 <div class="portfolio-card reveal-up delay-200">
-                    <div class="portfolio-img"></div>
+                    <img class="portfolio-img" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&amp;fit=crop&amp;q=65&amp;w=800" alt="Healthcare technology interface" width="800" height="450" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
                         <span class="portfolio-tag">Mobile</span>
                         <h3 class="portfolio-title">iOS &amp; Android Applications</h3>
@@ -1115,7 +1107,7 @@
                     </div>
                 </div>
                 <div class="portfolio-card reveal-up delay-300">
-                    <div class="portfolio-img"></div>
+                    <img class="portfolio-img" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&amp;fit=crop&amp;q=65&amp;w=800" alt="Modern property and real estate services" width="800" height="450" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
                         <span class="portfolio-tag">Automation</span>
                         <h3 class="portfolio-title">AI Agents &amp; Assistants</h3>
@@ -1124,7 +1116,7 @@
                     </div>
                 </div>
                 <div class="portfolio-card reveal-up delay-100">
-                    <div class="portfolio-img"></div>
+                    <img class="portfolio-img" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&amp;fit=crop&amp;q=65&amp;w=800" alt="Warehouse inventory and logistics" width="800" height="450" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
                         <span class="portfolio-tag">Integrations</span>
                         <h3 class="portfolio-title">Connected Business Workflows</h3>
@@ -1133,7 +1125,7 @@
                     </div>
                 </div>
                 <div class="portfolio-card reveal-up delay-200">
-                    <div class="portfolio-img"></div>
+                    <img class="portfolio-img" src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&amp;fit=crop&amp;q=65&amp;w=800" alt="Online learning materials on a laptop" width="800" height="450" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
                         <span class="portfolio-tag">Web applications</span>
                         <h3 class="portfolio-title">Custom Web Products</h3>
@@ -1142,7 +1134,7 @@
                     </div>
                 </div>
                 <div class="portfolio-card reveal-up delay-300">
-                    <div class="portfolio-img"></div>
+                    <img class="portfolio-img" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&amp;fit=crop&amp;q=65&amp;w=800" alt="Hotel booking destination" width="800" height="450" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
                         <span class="portfolio-tag">Product development</span>
                         <h3 class="portfolio-title">MVPs for New Ideas</h3>
@@ -1151,7 +1143,7 @@
                     </div>
                 </div>
                 <div class="portfolio-card reveal-up delay-400">
-                    <div class="portfolio-img"></div>
+                    <img class="portfolio-img" src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&amp;fit=crop&amp;q=65&amp;w=800" alt="Software product team collaborating" width="800" height="450" loading="lazy" decoding="async">
                     <div class="portfolio-overlay">
                         <span class="portfolio-tag">Modernization</span>
                         <h3 class="portfolio-title">Legacy Software Upgrades</h3>
@@ -1217,7 +1209,7 @@
                             <i class="fas fa-user text-gold" style="font-size: 1.2rem;"></i>
                         </div>
                         <div>
-                            <h4 style="font-size: 1.1rem; margin-bottom: 2px;">LEE</h4>
+                            <h3 style="font-size: 1.1rem; margin-bottom: 2px;">LEE</h3>
                             <p style="font-size: 0.85rem; margin:0; color: var(--gold-premium);">United Kingdom</p>
                         </div>
                     </div>
@@ -1236,7 +1228,7 @@
                             <i class="fas fa-user text-gold" style="font-size: 1.2rem;"></i>
                         </div>
                         <div>
-                            <h4 style="font-size: 1.1rem; margin-bottom: 2px;">Automaxed</h4>
+                            <h3 style="font-size: 1.1rem; margin-bottom: 2px;">Automaxed</h3>
                             <p style="font-size: 0.85rem; margin:0; color: var(--gold-premium);">Netherlands</p>
                         </div>
                     </div>
@@ -1255,7 +1247,7 @@
                             <i class="fas fa-user text-gold" style="font-size: 1.2rem;"></i>
                         </div>
                         <div>
-                            <h4 style="font-size: 1.1rem; margin-bottom: 2px;">Ciappolo</h4>
+                            <h3 style="font-size: 1.1rem; margin-bottom: 2px;">Ciappolo</h3>
                             <p style="font-size: 0.85rem; margin:0; color: var(--gold-premium);">Italy</p>
                         </div>
                     </div>
@@ -1285,7 +1277,7 @@
                 <div class="home-blog-grid">
                     @foreach($featuredBlogs as $blog)
                         <a class="home-blog-card reveal-up" href="{{ route('blog.show', $blog->slug) }}">
-                            @if($blog->main_image)<img class="home-blog-image" src="{{ $blog->image_url }}" alt="{{ $blog->main_image_alt }}" loading="lazy">@endif
+                            @if($blog->main_image)<img class="home-blog-image" src="{{ $blog->image_url }}" alt="{{ $blog->main_image_alt }}" width="640" height="400" loading="lazy" decoding="async">@endif
                             <div class="home-blog-content">
                                 <p class="home-blog-date">{{ ($blog->published_at ?? $blog->created_at)->format('M j, Y') }}</p>
                                 <h3 class="home-blog-title">{{ $blog->title }}</h3>
@@ -1315,7 +1307,7 @@
                             <i class="fas fa-envelope text-gold" style="font-size: 1.5rem;"></i>
                         </div>
                         <div>
-                            <h4 style="font-size: 1.2rem; margin-bottom: 5px;">Corporate Email</h4>
+                            <h3 style="font-size: 1.2rem; margin-bottom: 5px;">Corporate Email</h3>
                             <p style="margin:0; color: #aaa;">info@atherdigitalhub.com</p>
                         </div>
                     </div>
@@ -1324,7 +1316,7 @@
                             <i class="fas fa-phone-alt text-gold" style="font-size: 1.5rem;"></i>
                         </div>
                         <div>
-                            <h4 style="font-size: 1.2rem; margin-bottom: 5px;">Phone / WhatsApp</h4>
+                            <h3 style="font-size: 1.2rem; margin-bottom: 5px;">Phone / WhatsApp</h3>
                             <p style="margin:0; color: #aaa;">03363498664</p>
                         </div>
                     </div>
@@ -1382,16 +1374,18 @@
         </div>
     </section>
 
+    </main>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container reveal-up">
             <div class="footer-grid">
                 <div>
-                    <img src="{{ URL::asset('img/logo.png') }}" alt="Ather Digital Hub" class="footer-logo">
+                    <img src="{{ URL::asset('img/logo.webp') }}" alt="Ather Digital Hub" class="footer-logo" width="600" height="322" loading="lazy" decoding="async">
                     <p style="color: #888; font-size: 0.95rem; line-height: 1.8;">We build custom software, SaaS products, web and mobile applications, and AI agents for growing businesses.</p>
                 </div>
                 <div>
-                    <h4 class="footer-title">Company</h4>
+                    <h2 class="footer-title">Company</h2>
                     <ul class="footer-links">
                         <li><a href="#about">About Us</a></li>
                         <li><a href="#services">Services</a></li>
@@ -1402,13 +1396,13 @@
              
                 
                 <div>
-                    <h4 class="footer-title">Newsletter</h4>
+                    <h2 class="footer-title">Newsletter</h2>
                     <p style="margin-bottom: 1.5rem; color: #888; font-size: 0.95rem;">Stay updated with our latest technology insights.</p>
                     <form action="{{ url('/newsletter/store') }}" method="POST">
                         @csrf
                         <div style="display:flex; gap: 10px; margin-bottom: 15px;">
                             <input type="email" name="subscription_email" class="form-control" placeholder="Email Address" required style="padding: 1rem; border-radius: 12px; background: #111; width: 100%;">
-                            <button type="submit" class="btn btn-gold" style="padding: 1rem 1.5rem; border-radius: 12px;"><i class="fas fa-paper-plane"></i></button>
+                            <button type="submit" class="btn btn-gold" aria-label="Subscribe to newsletter" style="padding: 1rem 1.5rem; border-radius: 12px;"><i class="fas fa-paper-plane" aria-hidden="true"></i></button>
                         </div>
                     </form>
                 </div>
@@ -1442,7 +1436,7 @@
             } else {
                 navbar.classList.remove('scrolled');
             }
-        });
+        }, { passive: true });
 
         // Intersection Observer for Premium Scroll Animations
         document.addEventListener('DOMContentLoaded', function() {
@@ -1465,6 +1459,29 @@
             const animatedElements = document.querySelectorAll('.reveal-up, .reveal-scale');
             animatedElements.forEach(el => observer.observe(el));
 
+            const captchaWidget = document.querySelector('.cf-turnstile');
+            if (captchaWidget) {
+                const loadCaptcha = () => {
+                    if (document.querySelector('script[data-turnstile-api]')) return;
+                    const captchaScript = document.createElement('script');
+                    captchaScript.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+                    captchaScript.async = true;
+                    captchaScript.defer = true;
+                    captchaScript.dataset.turnstileApi = 'true';
+                    document.head.appendChild(captchaScript);
+                };
+                if ('IntersectionObserver' in window) {
+                    const captchaObserver = new IntersectionObserver(entries => {
+                        if (!entries[0].isIntersecting) return;
+                        loadCaptcha();
+                        captchaObserver.disconnect();
+                    }, { rootMargin: '300px' });
+                    captchaObserver.observe(captchaWidget);
+                } else {
+                    loadCaptcha();
+                }
+            }
+
             const reducedMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
             document.querySelectorAll('[data-moving-slider]').forEach(slider => {
                 const section = slider.closest('section');
@@ -1475,6 +1492,7 @@
                 const serviceCard = serviceTrack?.querySelector('.service-card');
                 const serviceGap = serviceTrack ? parseFloat(window.getComputedStyle(serviceTrack).columnGap) || 0 : 0;
                 const serviceStep = serviceCard ? serviceCard.getBoundingClientRect().width + serviceGap : slider.clientWidth;
+                let technologyLoopWidth = 0;
                 if (isTechnologySlider) {
                     const track = slider.querySelector('.tech-grid');
                     Array.from(track?.children || []).forEach(card => {
@@ -1483,6 +1501,10 @@
                         duplicate.setAttribute('aria-hidden', 'true');
                         track.appendChild(duplicate);
                     });
+                    technologyLoopWidth = track ? track.scrollWidth / 2 : 0;
+                    window.addEventListener('resize', () => {
+                        technologyLoopWidth = track ? track.scrollWidth / 2 : 0;
+                    }, { passive: true });
                 }
                 let timer = null;
                 let animationFrame = null;
@@ -1500,10 +1522,9 @@
                         if (animationFrame !== null) return;
                         const move = timestamp => {
                             if (previousFrameTime !== null) {
-                                const loopWidth = slider.querySelector('.tech-grid').scrollWidth / 2;
-                                slider.scrollLeft += (timestamp - previousFrameTime) * 0.035;
-                                if (slider.scrollLeft >= loopWidth) slider.scrollLeft -= loopWidth;
-                                if (slider.scrollLeft < 0) slider.scrollLeft += loopWidth;
+                                slider.scrollLeft += (timestamp - previousFrameTime) * 0.07;
+                                if (slider.scrollLeft >= technologyLoopWidth) slider.scrollLeft -= technologyLoopWidth;
+                                if (slider.scrollLeft < 0) slider.scrollLeft += technologyLoopWidth;
                             }
                             previousFrameTime = timestamp;
                             animationFrame = window.requestAnimationFrame(move);
@@ -1519,7 +1540,7 @@
                         } else {
                             slider.scrollTo({ left: atEnd ? 0 : slider.scrollLeft + slider.clientWidth, behavior: 'smooth' });
                         }
-                    }, 4500);
+                    }, 2500);
                 };
 
                 controls?.querySelectorAll(`[data-slider-target="${slider.id}"]`).forEach(button => {
