@@ -140,7 +140,7 @@
         .mb-5 { margin-bottom: 3rem; }
         
         .section-title {
-            font-size: 3.5rem;
+            font-size: clamp(2rem, 6vw, 3.5rem);
             margin-bottom: 1.5rem;
         }
 
@@ -863,18 +863,37 @@
         @media (max-width: 768px) {
             .services-grid { grid-template-columns: 1fr; }
             .service-slider .services-grid { display: flex; }
-            .hero-grid, .split-grid, .portfolio-grid { grid-template-columns: 1fr; gap: 3rem;}
+            .hero-grid, .split-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+            .portfolio-grid { gap: 1rem; }
             .service-slider .services-grid > .service-card { flex-basis: 86%; }
             .tech-card { flex-basis: calc((100vw - 4.5rem) / 2.2); }
             .stats-grid { grid-template-columns: repeat(2, 1fr); }
             .footer-grid { grid-template-columns: 1fr; gap: 2.5rem;}
             .nav-links { display: none; }
-            .hero-title { font-size: 3rem; }
-            .feature-list { grid-template-columns: 1fr; }
+            .navbar { padding: 12px 0; background: rgba(5,5,5,.92); backdrop-filter: blur(12px); }
+            .navbar.scrolled { padding: 10px 0; }
+            .nav-container { justify-content: flex-start; }
+            .nav-logo img { height: 36px; }
+            .d-none-mobile { display: none !important; }
+            .section { padding: 72px 0; }
+            .section-title { font-size: clamp(2rem, 8vw, 3rem); margin-bottom: 1rem; overflow-wrap: anywhere; }
+            .section-subtitle { font-size: 1rem; line-height: 1.65; margin-bottom: 2rem; }
+            .hero { min-height: auto; padding: 100px 0 36px; }
+            .hero-grid { gap: 1rem; }
+            .hero-title { font-size: clamp(2.1rem, 10vw, 2.8rem); margin-bottom: 1rem; }
+            .hero-desc { max-width: 100%; font-size: 1rem; margin-bottom: 1.25rem; }
+            .hero-btns { flex-wrap: wrap; gap: .75rem; }
+            .btn { padding: 12px 18px; font-size: .95rem; }
+            .hero-visual { height: 290px; margin: .5rem 0 0; overflow: hidden; }
+            .hero-visual::before { width: 180px; height: 180px; filter: blur(70px); }
+            .panel-1 { width: min(100%, 320px); height: 250px; padding: 1.25rem; left: 50%; right: auto; transform: translateX(-50%); animation: none; border-radius: 22px; }
+            .panel-2, .panel-3 { display: none; }
+            .feature-list { grid-template-columns: 1fr; gap: .9rem; margin-top: 1.25rem; }
+            .feature-item { font-size: 1rem; gap: .75rem; }
             .timeline::before { left: 30px; }
             .timeline-item { width: 100%; padding-left: 80px !important; padding-right: 0 !important; left: 0 !important; text-align: left !important; }
             .timeline-dot { left: 18px !important; }
-            .contact-form { padding: 2rem; }
+            .contact-form { padding: 1.25rem; border-radius: 22px; }
             .booking-row { grid-template-columns: 1fr; }
             .sdlc-card { width: 100%; height: 220px; padding: 1rem; border-radius: 28px; gap: .8rem; }
             .sdlc-card:nth-child(even) { flex-direction: row; text-align: left; }
@@ -882,15 +901,45 @@
             .sdlc-step { flex-basis: 3.75rem; width: 3.75rem; height: 3.75rem; }
             .sdlc-step > span { font-size: 1rem; }
             .sdlc-step i { font-size: .85rem; }
-            .sdlc-card h3 { font-size: 1rem; }
-            .sdlc-card p { font-size: .82rem; }
+            .sdlc-card h3 { font-size: 1.03rem; }
+            .sdlc-card p { font-size: .88rem; }
             .service-card { height: 380px; padding: 2rem 1.5rem; }
             .home-blog-grid { grid-template-columns: 1fr; }
             .portfolio-card { flex-basis: calc(50% - .5rem); }
             .portfolio-overlay { padding: 1rem; }
             .portfolio-title { font-size: 1.1rem; }
             .portfolio-tag { font-size: .7rem; letter-spacing: 1px; }
-        .portfolio-overlay .btn { display: none; }
+            .portfolio-overlay .btn { display: none; }
+        }
+        @media (max-width: 480px) {
+            .container { padding-right: 1rem; padding-left: 1rem; }
+            .section { padding: 56px 0; }
+            .section-title { font-size: clamp(1.9rem, 8.5vw, 2.45rem); }
+            .section-subtitle { margin-bottom: 1.5rem; }
+            .hero-title { font-size: clamp(2rem, 10vw, 2.5rem); }
+            .hero-btns .btn { flex: 1 1 auto; }
+            .ai-about-panel { padding: 1.25rem; border-radius: 20px; }
+            .ai-about-grid { gap: 1.25rem; }
+            .ai-about-copy p { font-size: .98rem; line-height: 1.65; }
+            .ai-about-point { padding: .85rem; gap: .7rem; font-size: .9rem; }
+            .service-slider .services-grid > .service-card { flex-basis: 100%; }
+            .service-card { height: 360px; padding: 1.75rem 1.25rem; }
+            .service-icon { margin-bottom: 1rem; }
+            .service-title { font-size: 1.2rem; }
+            .tech-card { flex-basis: calc((100vw - 3.5rem) / 2.1); height: 128px; padding: 1.25rem .65rem; }
+            .tech-card i, .tech-card span { font-size: 1.6rem; }
+            .portfolio-card { flex-basis: 88%; }
+            .portfolio-title { font-size: 1.2rem; }
+            .portfolio-desc { font-size: .9rem; }
+            .contact-form { padding: 1rem; }
+            .footer { padding: 64px 0 32px; }
+            .footer-grid { gap: 1.75rem; margin-bottom: 2rem; }
+            .footer-title { margin-bottom: .85rem; }
+        }
+        @media (max-width: 360px) {
+            .hero-btns { flex-direction: column; }
+            .hero-btns .btn { width: 100%; }
+            .sdlc-card { height: 235px; }
         }
     </style>
     <!-- Google tag (gtag.js) -->
@@ -1314,7 +1363,7 @@
     <!-- CTA Section -->
     <section class="section" style="border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); background: radial-gradient(circle at center, rgba(212,175,55,0.15) 0%, var(--bg-main) 50%);">
         <div class="container text-center reveal-up">
-            <h2 class="section-title" style="font-size: 4.5rem;">Let's Build Something <br><span class="text-gold">Extraordinary</span></h2>
+            <h2 class="section-title" style="font-size: clamp(2rem, 9vw, 4.5rem);">Let's Build Something <br><span class="text-gold">Extraordinary</span></h2>
             <p class="section-subtitle" style="margin-bottom: 3rem; font-size: 1.2rem;">Partner with an elite software development team to bring your vision to life.</p>
             <div class="hero-btns" style="justify-content: center;">
                 <a href="#contact" class="btn btn-gold">Book Consultation</a>
