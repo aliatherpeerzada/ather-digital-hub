@@ -370,10 +370,9 @@
 
         /* Services */
         .services-grid {
-            display: flex;
-            gap: 1.5rem;
-            width: max-content;
-            min-width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
         }
 
         .service-card {
@@ -478,8 +477,10 @@
         .slider-controls button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--glass-border); background: var(--bg-card); color: var(--gold-light); cursor: pointer; }
         .slider-controls button:hover { border-color: var(--gold-premium); background: rgba(212,175,55,.12); }
         .service-slider { width: 100%; }
+        .service-slider .services-grid { display: flex; gap: 1.5rem; width: 100%; min-width: 0; }
         .service-slider .services-grid > .service-card { flex: 0 0 calc((100% - 3rem) / 3); scroll-snap-align: start; }
         .tech-slider { width: 100%; }
+        .tech-slider { scroll-snap-type: none; }
         .tech-grid {
             display: flex;
             gap: 1.5rem;
@@ -807,8 +808,9 @@
 
         /* Responsive */
         @media (max-width: 1024px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .service-slider .services-grid { display: flex; }
             .service-slider .services-grid > .service-card { flex-basis: calc((100% - 1.5rem) / 2); }
-            .tech-grid { grid-template-columns: repeat(4, 1fr); }
             .tech-card { flex-basis: calc((100% - 4.5rem) / 4); }
             .ai-about-grid { grid-template-columns: 1fr; gap: 2rem; }
             .hero-title { font-size: 4rem; }
@@ -821,6 +823,8 @@
             .sdlc-card:nth-child(odd):not(:last-child)::after { content: '\f063'; top: auto; right: 50%; bottom: -1.8rem; transform: translateX(50%); display: block; }
         }
         @media (max-width: 768px) {
+            .services-grid { grid-template-columns: 1fr; }
+            .service-slider .services-grid { display: flex; }
             .hero-grid, .split-grid, .portfolio-grid { grid-template-columns: 1fr; gap: 3rem;}
             .service-slider .services-grid > .service-card { flex-basis: 86%; }
             .tech-card { flex-basis: calc((100vw - 4.5rem) / 2.2); }
@@ -1456,29 +1460,79 @@
             document.querySelectorAll('[data-moving-slider]').forEach(slider => {
                 const section = slider.closest('section');
                 const controls = section?.querySelector('.slider-controls, .product-slider-controls');
+                const isTechnologySlider = slider.id === 'technologies-slider';
+                const isServiceSlider = slider.id === 'services-slider';
+                const serviceTrack = isServiceSlider ? slider.querySelector('.services-grid') : null;
+                const serviceCard = serviceTrack?.querySelector('.service-card');
+                const serviceGap = serviceTrack ? parseFloat(window.getComputedStyle(serviceTrack).columnGap) || 0 : 0;
+                const serviceStep = serviceCard ? serviceCard.getBoundingClientRect().width + serviceGap : slider.clientWidth;
+                if (isTechnologySlider) {
+                    const track = slider.querySelector('.tech-grid');
+                    Array.from(track?.children || []).forEach(card => {
+                        const duplicate = card.cloneNode(true);
+                        duplicate.classList.remove('reveal-scale', 'active');
+                        duplicate.setAttribute('aria-hidden', 'true');
+                        track.appendChild(duplicate);
+                    });
+                }
                 let timer = null;
-                const stop = () => { window.clearInterval(timer); timer = null; };
+                let animationFrame = null;
+                let previousFrameTime = null;
+                const stop = () => {
+                    window.clearInterval(timer);
+                    timer = null;
+                    if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
+                    animationFrame = null;
+                    previousFrameTime = null;
+                };
                 const start = () => {
-                    if (timer || reducedMotionPreference.matches || document.hidden || !section) return;
+                    if (reducedMotionPreference.matches || document.hidden || !section) return;
+                    if (isTechnologySlider) {
+                        if (animationFrame !== null) return;
+                        const move = timestamp => {
+                            if (previousFrameTime !== null) {
+                                const loopWidth = slider.scrollWidth / 2;
+                                slider.scrollLeft += (timestamp - previousFrameTime) * 0.035;
+                                if (slider.scrollLeft >= loopWidth) slider.scrollLeft -= loopWidth;
+                                if (slider.scrollLeft < 0) slider.scrollLeft += loopWidth;
+                            }
+                            previousFrameTime = timestamp;
+                            animationFrame = window.requestAnimationFrame(move);
+                        };
+                        animationFrame = window.requestAnimationFrame(move);
+                        return;
+                    }
+                    if (timer) return;
                     timer = window.setInterval(() => {
                         const atEnd = slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 24;
-                        slider.scrollTo({
-                            left: atEnd ? 0 : slider.scrollLeft + slider.clientWidth,
-                            behavior: reducedMotionPreference.matches ? 'auto' : 'smooth',
-                        });
+                        if (isServiceSlider) {
+                            slider.scrollTo({ left: atEnd ? 0 : slider.scrollLeft + serviceStep, behavior: 'smooth' });
+                        } else {
+                            slider.scrollTo({ left: atEnd ? 0 : slider.scrollLeft + slider.clientWidth, behavior: 'smooth' });
+                        }
                     }, 4500);
                 };
 
                 controls?.querySelectorAll(`[data-slider-target="${slider.id}"]`).forEach(button => {
                     button.addEventListener('click', () => {
                         const direction = button.dataset.slide === 'next' ? 1 : -1;
-                        slider.scrollBy({ left: direction * slider.clientWidth, behavior: reducedMotionPreference.matches ? 'auto' : 'smooth' });
+                        if (isServiceSlider) {
+                            const atEnd = slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 24;
+                            const atStart = slider.scrollLeft <= 24;
+                            if (direction > 0 && atEnd) slider.scrollTo({ left: 0, behavior: 'smooth' });
+                            else if (direction < 0 && atStart) slider.scrollTo({ left: slider.scrollWidth, behavior: 'smooth' });
+                            else slider.scrollBy({ left: direction * serviceStep, behavior: 'smooth' });
+                        } else {
+                            slider.scrollBy({ left: direction * slider.clientWidth, behavior: 'smooth' });
+                        }
                     });
                 });
 
                 [slider, controls].filter(Boolean).forEach(element => {
-                    element.addEventListener('mouseenter', stop);
-                    element.addEventListener('mouseleave', start);
+                    if (!isTechnologySlider) {
+                        element.addEventListener('mouseenter', stop);
+                        element.addEventListener('mouseleave', start);
+                    }
                     element.addEventListener('focusin', stop);
                     element.addEventListener('focusout', event => {
                         if (!element.contains(event.relatedTarget)) start();
