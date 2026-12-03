@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+    @include('components.google-tag')
     <meta charset="utf-8">
     <title>DGital - Digital Agency HTML Template</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">

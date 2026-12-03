@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    @include('components.google-tag')
     <title>Software Development Services | Ather Digital Hub</title>
     <meta name="description" content="Explore custom software, SaaS, web and mobile app, and AI agent development services from Ather Digital Hub.">
     <link rel="canonical" href="{{ route('services.index') }}">

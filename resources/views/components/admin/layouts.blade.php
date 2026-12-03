@@ -5,6 +5,7 @@
 <x-notification.notifications />
 
 <head>
+    @include('components.google-tag')
      <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <link rel="shortcut icon" href="{{asset('favicon.ico')}}" />

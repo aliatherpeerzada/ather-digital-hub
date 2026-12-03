@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    @include('components.google-tag')
     <title>{{ $service['title_tag'] }}</title>
     <meta name="description" content="{{ $service['meta'] }}">
     <link rel="canonical" href="{{ route('services.show', $slug) }}">
